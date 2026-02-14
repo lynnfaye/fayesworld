@@ -1,0 +1,130 @@
+/* 1. FONT & BODY SETUP */
+@font-face {
+    font-family: 'Milkyway';
+    src: url('milkyway.ttf'); 
+}
+
+body {
+    background-color: #fff5f8;
+    color: #d8a7b8;
+    font-family: 'Milkyway', sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    cursor: url('https://cur.cursors-4u.net/nature/nat-10/nat984.cur'), auto;
+    overflow-x: hidden;
+}
+
+/* 2. ANIMATIONS */
+@keyframes floaty {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+}
+
+/* 3. PROFILE CONTAINER */
+.profile-container { 
+    text-align: center; 
+    max-width: 500px; 
+    z-index: 10; 
+}
+
+.image-wrap {
+    display: inline-block;
+    border: 2px solid #f2c6d8;
+    padding: 8px;
+    border-radius: 20px;
+    background: white;
+    margin-bottom: 10px;
+    animation: floaty 4s ease-in-out infinite;
+}
+
+.profile-img { 
+    width: 260px; 
+    height: 260px; 
+    border-radius: 15px; 
+    object-fit: cover; 
+}
+
+/* 4. IPOD PLAYER (CALIBRATED) */
+.ipod-wrapper {
+    position: fixed;
+    top: 30px; 
+    right: 30px;
+    width: 240px; 
+    z-index: 2000;
+    animation: floaty 3.5s ease-in-out infinite;
+}
+
+.ipod-bg { 
+    width: 100%; 
+    display: block; 
+    position: relative;
+    z-index: 2; /* Frame stays on top */
+    pointer-events: none; 
+}
+
+.ipod-screen {
+    position: absolute;
+    /* Precise nudge: Moved back to 8.3% to center perfectly */
+    top: 18.5%; 
+    left: 8.3%; 
+    width: 46.2%; 
+    height: 61.5%;
+    overflow: hidden;
+    background: #000;
+    z-index: 1; /* Tucked behind the frame */
+    border-radius: 2px;
+}
+
+#screen-img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+}
+
+/* 5. INTERACTIVE BUTTONS */
+.ipod-controls button {
+    position: absolute;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    width: 45px; 
+    height: 45px;
+    z-index: 3; 
+}
+
+#prev-btn { bottom: 32%; right: 29%; } 
+#next-btn { bottom: 32%; right: 5%; }
+
+/* 6. SURPRISE BUTTON & TEXT STYLES */
+#surprise-btn {
+    background: white;
+    color: #d8a7b8;
+    border: 2px solid #f2c6d8;
+    border-radius: 20px;
+    padding: 8px 20px;
+    cursor: pointer;
+    font-family: 'Milkyway';
+    transition: 0.3s;
+    margin-bottom: 10px;
+}
+
+#surprise-btn:hover {
+    background: #f2c6d8;
+    color: white;
+}
+
+#cursor-kitty { 
+    position: fixed; 
+    font-size: 30px; 
+    pointer-events: none; 
+    z-index: 3000; 
+}
+
+.name { font-size: 2.5em; margin: 10px 0; }
+.intro-text { line-height: 1.6; }
+.details { font-size: 0.9em; opacity: 0.8; }
+.quote { margin-bottom: 15px; font-style: italic; }
